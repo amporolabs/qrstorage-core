@@ -481,7 +481,7 @@ impl InventoryStore for InMemoryInventoryStore {
         since: u64,
         limit: u32,
     ) -> Result<SyncPage, CoreError> {
-        let st = self.state.read().await;
+        let mut st = self.state.write().await;
         let ws = st.workspaces.get(ws_id).ok_or(CoreError::NotFound)?;
         let ws_summary = ws.to_summary(&ws.owner_uid);
 
@@ -558,6 +558,7 @@ impl InventoryStore for InMemoryInventoryStore {
             .unwrap_or(since);
 
         let server_time = now_epoch_ms().max(st.last_ts).max(max_seen);
+        st.last_ts = server_time;
         let next_since = if has_more { max_seen } else { server_time };
 
         Ok(SyncPage {
