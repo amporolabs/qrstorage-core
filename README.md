@@ -1,8 +1,8 @@
 # qrstorage-core
 
-Core Rust library crate for **QR Storage** (`qr-storage.net` / `q3.lu`).
+Core Rust library crate for **QR Storage** (`qr-storage.net` / `q3.lu`), maintained by **Amporo Labs GmbH**.
 
-Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** (see [LICENSE](./LICENSE)).
+Copyright (c) Amporo Labs GmbH. Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (see [LICENSE](./LICENSE)).
 
 ## Modules
 
@@ -16,13 +16,17 @@ Licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** (see [L
 - `router`: `GET`/`POST`-only Axum router (`build_router`) with CORS, rate limiting (`60 req/min` on `/v1/qr/{qrToken}`), RBAC, natural create idempotency (`200 OK` vs `201 Created`), and dynamic `Capabilities`.
 - `test_doubles`: In-memory test doubles (`InMemoryAuthProvider`, `InMemoryInventoryStore`, `InMemoryMediaStore`, `InMemoryEntitlementProvider`, `MockVisionAiProvider`, `MockCloudPrintBridge`, `InMemoryWorkspaceInviteStore`) enabled under `cfg(test)` or `--features test-doubles`.
 
+## Contributing & CLA
+
+All contributions to this repository require accepting our [Contributor License Agreement](./CLA.md) (see [CONTRIBUTING.md](./CONTRIBUTING.md)). You keep copyright ownership of your contributions while granting Amporo Labs GmbH permission to distribute them under both AGPL-3.0 and commercial/proprietary licenses (such as QR Storage Cloud).
+
 ## Build & Test
 
 Ensure Rust is on `PATH`:
 
 ```bash
 export PATH="$HOME/.cargo/bin:$PATH"
-cargo build --workspace
-cargo test --workspace
+cargo build
+cargo test
 cargo clippy --all-targets
 ```
