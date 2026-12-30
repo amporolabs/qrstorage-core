@@ -1,0 +1,37 @@
+[package]
+name = "qrstorage-core"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Core domain types, HTTP router, media normalization, vector PDF labels, and ZIP export for QR Storage"
+repository = "https://github.com/amporolabs/qrstorage-core"
+
+[features]
+default = []
+test-doubles = []
+
+[dependencies]
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+bytes = "1"
+csv = "1"
+dashmap = "6"
+http = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+printpdf = "0.7"
+qrcode = { version = "0.14", default-features = false }
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["sync", "time", "macros", "rt"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "limit", "trace"] }
+tracing = "0.1"
+webp = "0.3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+http-body-util = "0.1"
+lopdf = "0.34"
