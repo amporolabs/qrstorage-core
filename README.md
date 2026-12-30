@@ -1,6 +1,6 @@
 # qrstorage-core
 
-Core Rust library crate for **QR Storage** (`qr-storage.net` / `q3.lu`), maintained by **Amporo Labs GmbH**.
+Core Rust library crate for **QR Storage** (`qrstorage.net` / `q3.lu`), maintained by **Amporo Labs GmbH**.
 
 Copyright (c) Amporo Labs GmbH. Licensed under the **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** (see [LICENSE](./LICENSE)).
 

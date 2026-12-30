@@ -734,7 +734,7 @@ async fn router_full_api_rbac_idempotency_media_pdf_and_export() {
     assert!(inv_json["inviteUrl"]
         .as_str()
         .unwrap()
-        .starts_with("https://qr-storage.net/invite/"));
+        .starts_with("https://qrstorage.net/invite/"));
 
     // Upgrade workspace to Pro so member_limit >= 5
     store.set_workspace_plan(&ws_id, PlanTier::Pro).await;

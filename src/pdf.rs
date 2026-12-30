@@ -12,7 +12,7 @@ use crate::error::CoreError;
 use crate::ids::ShortLabel3;
 use crate::types::{PdfMode, PdfTemplate};
 
-pub const DEFAULT_FOOTER_TEXT: &str = "qr-storage.net";
+pub const DEFAULT_FOOTER_TEXT: &str = "qrstorage.net";
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct PdfSheetGeometry {

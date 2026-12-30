@@ -1669,7 +1669,7 @@ impl WorkspaceInviteStore for InMemoryInventoryStore {
         let token = mint_invite_token();
         let invite = WorkspaceInvite {
             invite_token: token.clone(),
-            invite_url: format!("https://qr-storage.net/invite/{}", token),
+            invite_url: format!("https://qrstorage.net/invite/{}", token),
             workspace_id: ws_id.clone(),
             role,
             expires_at,
